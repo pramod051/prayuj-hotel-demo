@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --primary: #ffffff;
+  --secondary: #f8f5f0;
+  --accent: #c9a84c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--primary);
+  color: #1a1a2e;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f8f5f0; }
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #e8c97a; }
+
+/* Gold Divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+  margin: 2rem 0;
+}
+
+/* Luxury Heading */
+.luxury-heading {
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #c9a84c, #e8c97a, #c9a84c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Card */
+.glass-card {
+  background: rgba(248, 245, 240, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+/* React Datepicker Overrides */
+.react-datepicker {
+  background-color: #ffffff !important;
+  border: 1px solid #c9a84c !important;
+  font-family: 'Inter', sans-serif !important;
+  color: #1a1a2e !important;
+}
+.react-datepicker__header {
+  background-color: #f8f5f0 !important;
+  border-bottom: 1px solid #c9a84c !important;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day {
+  color: #1a1a2e !important;
+}
+.react-datepicker__day:hover {
+  background-color: #c9a84c !important;
+  color: #ffffff !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range {
+  background-color: #c9a84c !important;
+  color: #ffffff !important;
+}
+.react-datepicker__day--disabled { color: #b0b0c0 !important; }
+.react-datepicker__navigation-icon::before { border-color: #c9a84c !important; }
+.react-datepicker__triangle { display: none !important; }
+
+/* Swiper overrides */
+.swiper-pagination-bullet { background: #c9a84c !important; }
+.swiper-button-next, .swiper-button-prev { color: #c9a84c !important; }
+
+@layer components {
+  .btn-gold {
+    @apply bg-accent text-white font-semibold px-6 py-3 rounded transition-all duration-300 hover:bg-accent-light hover:shadow-gold active:scale-95;
+  }
+  .input-luxury {
+    @apply w-full bg-secondary border border-border-color text-text-primary placeholder-text-muted rounded px-4 py-3 focus:outline-none focus:border-accent transition-colors;
+  }
+  .card-luxury {
+    @apply bg-card-bg border border-border-color rounded-xl overflow-hidden shadow-card;
+  }
+}
